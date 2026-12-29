@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Kulthum &amp; Faseegh’s Wedding">
+<meta property="og:description" content="You are invited. Saturday, 29 May 2027. Please reply by 28 February.">
+<meta name="theme-color" content="#4a0a1b">
+<title>Kulthum &amp; Faseegh’s Wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#6b1229;--deep:#4a0a1b;--rose:#f5e6ea;--ink:#2b1a1e}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:19px/1.65 Lora,Georgia,serif;text-align:center}
+header{background:var(--deep);color:#fff;padding:24px 16px 40px;min-height:100vh;display:grid;place-items:center}
+.arch{border:2px solid #fff;outline:1px solid #fff;outline-offset:8px;border-radius:999px 999px 8px 8px;width:min(100%,460px);padding:90px 22px 40px;animation:rise 1.6s ease both}
+h1{font:400 clamp(3.4rem,15vw,5rem)/1.15 'Great Vibes',cursive;margin:12px 0}
+h2{font:400 2.6rem/1.2 'Great Vibes',cursive;color:var(--wine);margin:0 0 10px}
+main{max-width:620px;margin:auto;padding:8px 18px 60px}
+section{margin-top:44px}
+.btn{display:inline-block;width:100%;min-height:58px;padding:14px;margin-top:14px;border:2px solid var(--wine);border-radius:40px;background:var(--wine);color:#fff;font:600 1.05rem Lora,serif;cursor:pointer;text-decoration:none}
+.btn.light{background:#fff;color:var(--wine)}
+header .btn{border-color:#fff;background:#fff;color:var(--wine);margin-top:24px}
+label{display:block;text-align:left;font-weight:600;margin-top:16px}
+input,select{width:100%;min-height:54px;padding:10px 14px;margin-top:6px;border:2px solid #b98a96;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid #c2415f;outline-offset:2px}
+.note{background:var(--rose);border-radius:14px;padding:20px}
+.place{border-top:2px solid var(--wine);padding:16px 0}
+.place a{color:var(--wine);font-weight:600}
+.person{border:1px solid #d9b8c0;border-radius:14px;padding:4px 14px 14px;margin-top:14px}
+#msg{font-weight:600;color:var(--wine);min-height:1.6em}
+[hidden]{display:none!important}
+.open{animation:rise 1s ease both}
+.petal{position:fixed;top:-20px;width:14px;height:18px;background:#b5324f;border-radius:80% 0 80% 0;opacity:.6;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(420deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.btn{touch-action:manipulation}
+@media(max-width:520px){
+  body{font-size:18px}
+  header{min-height:100vh;min-height:100svh;padding:22px 20px}
+  .arch{padding:56px 14px 26px}
+  .arch p{margin:8px 0}
+  h1{font-size:clamp(3rem,16vw,4.2rem)}
+  h2{font-size:2.3rem}
+  main{padding:4px 16px 48px}
+  section{margin-top:32px}
+  .note{padding:16px}
+  .place a{display:block;padding:12px;border:2px solid var(--wine);border-radius:40px}
+  .petal:nth-of-type(n+8){display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.petal{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="arch">
+    <p>Bismillahir Rahmanir Raheem</p>
+    <p>You are invited to the wedding of</p>
+    <h1>Kulthum<br>&amp; Faseegh</h1>
+    <p><strong>Saturday, 29 May 2027</strong></p>
+    <a class="btn" href="#open">Open your invitation</a>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>Welcome, family and friends</h2>
+    <p>With happy and thankful hearts, we invite you to share our special day. You have been part of our lives, and it would mean so much to have you with us as we begin our marriage. Please make du’a for us.</p>
+  </section>
+
+  <section class="note">
+    <h2>Please reply by 28 February 2027</h2>
+    <p>We would love to have everyone there. We pay for each guest, so we need to know who is coming. If we do not hear from you by <strong>Sunday, 28 February 2027</strong>, we will kindly have to give your seat to the next person. Thank you for understanding.</p>
+  </section>
+
+  <section id="open">
+    <h2>Your invitation</h2>
+    <form id="login">
+      <p>Type your name as it is written on your invitation, and your phone number.</p>
+      <label>Your name<input id="name" required autocomplete="name" autocapitalize="words"></label>
+      <label>Your phone number (this is your password)<input id="phone" type="tel" inputmode="tel" required autocomplete="tel"></label>
+      <button class="btn">Open my invitation</button>
+    </form>
+    <p id="msg" role="status" aria-live="polite"></p>
+
+    <div id="invite" hidden>
+      <h2 id="hello"></h2>
+      <p id="seats"></p>
+
+      <div class="place">
+        <h2>Nikkah</h2>
+        <p><strong>29 May 2027 at 10:00 am</strong><br>Masjidul Ishraaq<br>5th Ave, Lotus River, Cape Town, 7805</p>
+        <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Masjidul+Ishraaq+5th+Ave+Lotus+River+7805">Show me the way</a>
+      </div>
+      <div class="place">
+        <h2>Kulthum’s reception</h2>
+        <p><strong>29 May 2027. Please arrive at 5:30 pm for 6:00 pm.</strong><br>Starlet Exclusive Events<br>18 Schaap Rd, Schaapkraal, Cape Town, 7941</p>
+        <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Starlet+Exclusive+Events+18+Schaap+Rd+Schaapkraal+7941">Show me the way</a>
+      </div>
+
+      <form id="rsvp">
+        <h2>Are you coming?</h2>
+        <label>Your answer
+          <select id="status" required>
+            <option value="">Please choose</option>
+            <option value="yes">Yes, I will be there</option>
+            <option value="no">Sorry, I cannot make it</option>
+            <option value="maybe">I am not sure yet, remind me</option>
+          </select>
+        </label>
+
+        <div id="others">
+          <p id="othersText"></p>
+          <div id="people"></div>
+        </div>
+
+        <div id="remind" hidden class="note">
+          <p>Choose a day to be reminded. Your seat is <strong>not confirmed</strong> until you come back and answer “Yes”.</p>
+          <label>Remind me on<input id="date" type="date" max="2027-02-28" value="2027-02-15"></label>
+          <a class="btn light" id="gcal" target="_blank" rel="noopener">Add to Google Calendar</a>
+          <button type="button" class="btn light" id="ics">Add to iPhone or other calendar</button>
+          <p>If nothing happens, use the Google Calendar button, or open this page in Safari or Chrome.</p>
+        </div>
+
+        <button class="btn" id="send">Send my answer</button>
+        <p id="done" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+// PASTE your Google Apps Script web app link between the quotes.
+const API = "";
+// While API is empty the site is in practice mode: name Waseema, phone 0820000000. Nothing is saved.
+
+const $ = id => document.getElementById(id);
+let guest, login;
+
+async function call(data){
+  if(!API){
+    if(data.name.trim().toLowerCase()!=="waseema" || data.phone.replace(/\D/g,"")!=="0820000000")
+      return {error:"Practice mode: use Waseema and 0820000000."};
+    return {ok:true,name:"Waseema",canBring:8};
+  }
+  const r = await fetch(API,{method:"POST",body:JSON.stringify(data)});
+  return r.json();
+}
+
+$("login").onsubmit = async e => {
+  e.preventDefault();
+  login = {name:$("name").value, phone:$("phone").value};
+  $("msg").textContent = "Looking for your name…";
+  try{
+    const res = await call({action:"find",...login});
+    if(res.error){ $("msg").textContent = res.error; return; }
+    guest = res; show();
+  }catch{ $("msg").textContent = "We could not connect. Please check your internet and try again."; }
+};
+
+function show(){
+  const n = guest.canBring, saved = guest.saved || {};
+  $("login").hidden = true; $("msg").textContent = "";
+  $("invite").hidden = false; $("invite").classList.add("open");
+  $("hello").textContent = "Dear " + guest.name;
+  $("seats").textContent = n ? `Your invitation is for you and up to ${n} more ${n>1?"people":"person"}.` : "Your invitation is for you only.";
+  $("status").value = saved.status || "";
+  $("others").hidden = !n;
+  $("othersText").textContent = "Type the full name of each person you are invited to bring, and choose if they are coming. Leave extra boxes empty.";
+  for(let i=0;i<n;i++){
+    const p = (saved.people||[])[i] || {};
+    const d = document.createElement("div");
+    d.className = "person";
+    d.innerHTML = `<label>Guest ${i+1} full name<input maxlength="60"></label><label>Is this person coming?<select><option value="">Please choose</option><option value="yes">Coming</option><option value="no">Not coming</option></select></label>`;
+    d.querySelector("input").value = p.name || "";
+    d.querySelector("select").value = p.coming || "";
+    $("people").append(d);
+  }
+  toggle(); $("hello").scrollIntoView({behavior:"smooth"});
+}
+
+function toggle(){
+  $("remind").hidden = $("status").value !== "maybe";
+  calendar();
+}
+$("status").onchange = toggle;
+
+const day = () => ($("date").value || "2027-02-15").replace(/-/g,"");
+const title = "Reply to Kulthum and Faseegh’s wedding invitation";
+const note = () => "Please reply by 28 February 2027: " + location.href.split("#")[0];
+function calendar(){
+  const next = new Date(($("date").value || "2027-02-15")+"T12:00Z");
+  next.setUTCDate(next.getUTCDate()+1);
+  $("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&details="+encodeURIComponent(note())+"&dates="+day()+"/"+next.toISOString().slice(0,10).replace(/-/g,"");
+}
+$("date").onchange = calendar;
+$("ics").onclick = () => {
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Wedding//EN","BEGIN:VEVENT","UID:rsvp-"+day()+"@wedding","DTSTAMP:20270101T000000Z","DTSTART:"+day()+"T080000Z","DURATION:PT30M","SUMMARY:"+title,"DESCRIPTION:"+note(),"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:"+title,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  a.download = "wedding-reminder.ics"; a.click();
+};
+
+$("rsvp").onsubmit = async e => {
+  e.preventDefault();
+  const status = $("status").value;
+  const people = [...document.querySelectorAll(".person")].map(d=>({name:d.querySelector("input").value.trim(), coming:d.querySelector("select").value}));
+  if(people.some(p=>!!p.name !== !!p.coming)){
+    $("done").textContent = "Please give both a name and “Coming” or “Not coming” for each guest you fill in."; return;
+  }
+  $("send").disabled = true; $("done").textContent = "Sending…";
+  try{
+    const res = await call({action:"save",...login,status,people});
+    $("done").textContent = res.error ? res.error
+      : !API ? "Practice mode: your answer was NOT saved."
+      : status==="yes" ? "Thank you! Your answer is saved. We cannot wait to see you."
+      : status==="no" ? "Thank you for letting us know. We will miss you. Please keep us in your du’as."
+      : "Saved. Your seat is not confirmed yet. Please add the reminder above.";
+  }catch{ $("done").textContent = "Your answer was not sent. Please try again."; }
+  $("send").disabled = false;
+  $("done").scrollIntoView({behavior:"smooth",block:"center"});
+};
+
+for(let i=0;i<14;i++){
+  const p = document.createElement("i");
+  p.className = "petal"; p.setAttribute("aria-hidden","true");
+  p.style.cssText = `left:${Math.random()*95}%;animation-duration:${9+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;
+  document.body.append(p);
+}
+</script>
+</body>
+</html>
