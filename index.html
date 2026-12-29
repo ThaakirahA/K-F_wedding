@@ -66,15 +66,55 @@ main p{max-width:62ch;margin-inline:auto}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.petal{display:none}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:500;background:#fffafb radial-gradient(#6b122914 1px,transparent 1.5px) 0 0/26px 26px}
+h1,h2{font-family:'Pinyon Script',cursive}
+h2{font-size:2.8rem}
+input,select,.btn{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.1rem;font-weight:700}
+header{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#8e1c3a,#5a0c22 55%,#2e0411)}
+.arch{position:relative;z-index:1;background:linear-gradient(#ffffff14,#ffffff05);box-shadow:0 30px 70px #0008,inset 0 0 50px #ffffff14;animation-play-state:paused}
+.opened .arch{animation-play-state:running}
+h1{text-shadow:0 4px 18px #0008}
+.spray{position:absolute;width:clamp(120px,27vw,360px);pointer-events:none;animation:sway 7s ease-in-out infinite alternate}
+.spray.a{top:-22px;left:-28px}
+.spray.b{bottom:-22px;right:-28px;rotate:180deg}
+@keyframes sway{to{transform:rotate(5deg) scale(1.04)}}
+#count{display:flex;justify-content:center;align-items:center;gap:12px;font-style:italic;margin:14px 0 0}
+#count b{font-size:2.6rem;line-height:1}
+main>.row:first-child>section,.place,#rsvp,#login{background:#fff;border:1px solid #6b1229;outline:1px solid #6b122955;outline-offset:6px;border-radius:180px 180px 16px 16px;padding:54px 22px 26px;box-shadow:0 18px 40px #4a0a1b1a}
+#login,#rsvp{border-radius:24px;padding:24px 22px}
+.row{row-gap:8px}
+.place{margin:22px 6px}
+main>.row:first-child>section{margin:44px 6px 0}
+main>.row:first-child>.note{background:linear-gradient(#fff,#f8e8ec)}
+#open>h2::after{content:"❦";display:block;font-size:1.6rem;line-height:1.4}
+.btn{box-shadow:0 8px 20px #4a0a1b40;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+#cover{position:fixed;inset:0;z-index:20;border:0;padding:0;background:none;width:100%;cursor:pointer;color:#fff;font:700 1.4rem 'Cormorant Garamond',serif}
+#cover i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(135deg,#7d1731,#3d0616);transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
+#cover i:first-child{left:0;border-right:2px solid #fff8}
+#cover i:nth-child(2){right:0}
+#cover div{position:relative;display:grid;gap:22px;justify-items:center;transition:opacity .4s}
+#seal{display:grid;place-items:center;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f0d9df);color:#6b1229;font:3.4rem 'Pinyon Script',cursive;box-shadow:0 0 0 8px #ffffff2e,0 14px 40px #0008;animation:beat 2s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+#cover.gone{pointer-events:none}
+#cover.gone div{opacity:0}
+#cover.gone i:first-child{transform:translateX(-101%)}
+#cover.gone i:nth-child(2){transform:translateX(101%)}
+@media(prefers-reduced-motion:reduce){#cover i,#cover div,.btn{transition:none}}
+</style>
 </head>
 <body>
+<button id="cover" type="button"><i></i><i></i><div><span id="seal">K &amp; F</span><span>Tap to open your invitation</span></div></button>
 <header>
   <div class="arch">
     <p>Bismillahir Rahmanir Raheem</p>
     <p>You are invited to the wedding of</p>
     <h1>Kulthum<br>&amp; Faseegh</h1>
     <p><strong>Saturday, 29 May 2027</strong></p>
-    <a class="btn" href="#open">Open your invitation</a>
+    <p id="count"></p>
+    <a class="btn" href="#open">Reply to your invitation</a>
   </div>
 </header>
 
@@ -247,6 +287,29 @@ for(let i=0;i<14;i++){
   p.style.cssText = `left:${Math.random()*95}%;animation-duration:${9+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;
   document.body.append(p);
 }
+</script>
+<script>
+(()=>{
+  // Roses and leaves drawn in code, so no picture files are needed
+  const petals=(n,r,fill,turn)=>Array.from({length:n},(_,i)=>`<ellipse cx="0" cy="${-r*.55}" rx="${r*.52}" ry="${r*.5}" fill="${fill}" stroke="#b5657a" stroke-width=".6" transform="rotate(${i*360/n+turn})"/>`).join("");
+  const rose=(x,y,r,a,b)=>`<g transform="translate(${x} ${y})">${petals(6,r,a,0)}${petals(5,r*.72,b,30)}${petals(4,r*.46,a,10)}${petals(3,r*.26,b,50)}</g>`;
+  const leaf=(x,y,t)=>`<path d="M0 0Q22 -19 52 0Q22 19 0 0" fill="#5f7360" transform="translate(${x} ${y}) rotate(${t})"/>`;
+  const art=leaf(95,50,-20)+leaf(105,85,20)+leaf(50,100,75)+leaf(80,110,50)+leaf(135,45,5)+leaf(45,145,95)+rose(62,62,48,"#fff","#f7e3e8")+rose(135,38,28,"#d98a9c","#e8aab8")+rose(36,132,31,"#c25a72","#d4788d")+rose(105,108,17,"#fff","#f7e3e8");
+  const header=document.querySelector("header");
+  for(const c of ["a","b"]) header.insertAdjacentHTML("beforeend",`<svg class="spray ${c}" viewBox="0 0 200 200" aria-hidden="true">${art}</svg>`);
+
+  const days=Math.ceil((new Date("2027-05-29T10:00:00+02:00")-Date.now())/864e5);
+  if(days>0) document.getElementById("count").innerHTML=`<b>${days}</b> ${days===1?"day":"days"} until we celebrate`;
+
+  const cover=document.getElementById("cover"), behind=[header,document.querySelector("main")];
+  behind.forEach(e=>e.inert=true);
+  cover.onclick=()=>{
+    cover.classList.add("gone");
+    document.body.classList.add("opened");
+    behind.forEach(e=>e.inert=false);
+    setTimeout(()=>cover.remove(),1500);
+  };
+})();
 </script>
 </body>
 </html>
